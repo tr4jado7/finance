@@ -1,0 +1,70 @@
+FINANÇAS - GESTOR FINANCEIRO PESSOAL
+====================================
+
+O app roda só no seu computador. Seus dados ficam na pasta "data" dentro desta pasta
+e não são enviados para ninguém (nem para o autor do app).
+
+
+1. INSTALAR (uma vez)
+---------------------
+1) Instale o Node.js, versão LTS (24 ou mais nova): https://nodejs.org
+2) Descompacte esta pasta num lugar fixo (ex.: Documentos\financas). Não rode de dentro do .zip.
+3) Abra o app:
+   - Windows: dois cliques em "start.bat".
+   - Mac: clique com o botão direito em "start.command" > Abrir > Abrir
+     (só na primeira vez; o Mac avisa porque o arquivo não vem da App Store).
+   - Linux: no terminal, dentro da pasta: ./start.command
+   Na primeira vez ele baixa o que precisa e prepara a interface (precisa de internet, leva alguns minutos).
+4) O navegador abre sozinho em http://localhost:3737
+
+Dica (Windows): botão direito em "start.bat" > Enviar para > Área de trabalho (criar atalho).
+
+
+2. PRIMEIROS PASSOS
+-------------------
+- O app começa com DADOS DE DEMONSTRAÇÃO para você explorar.
+  Para começar com os seus: Configurações > Dados de demonstração > Limpar.
+- Cadastre suas contas e cartões e lance as transações, ou importe o extrato (CSV) e a fatura do
+  cartão (PDF) em Transações > Importar.
+- Recomendado: Configurações > Proteção por senha.
+
+
+3. USO DIÁRIO
+-------------
+- Abrir: o mesmo "start". A janela preta é o app funcionando: deixe aberta enquanto usa.
+- Fechar: feche a janela preta (ou Configurações > Sistema > Encerrar). Tudo é salvo na hora.
+
+
+4. BACKUP (importante)
+----------------------
+Configurações > Backup e restauração > Exportar backup completo. Guarde o arquivo .json fora deste
+computador (pendrive, nuvem pessoal). O app avisa quando o último backup tiver mais de 7 dias.
+Se perder o computador sem backup, os dados se perdem: ninguém mais tem uma cópia.
+
+
+5. OPCIONAIS (cada pessoa usa as próprias contas)
+-------------------------------------------------
+- Conexão com o banco (Open Finance): crie sua conta gratuita no Meu Pluggy (https://meu.pluggy.ai)
+  e siga Configurações > Conexões bancárias. Use o SEU Client ID e Client Secret; nunca os de outra pessoa.
+  O app nunca pede a senha do banco.
+- Assistente com IA: precisa da sua própria chave do OpenRouter (https://openrouter.ai). Pode ser
+  GRATUITO: crie a chave sem colocar crédito e use o modelo openrouter/free (ou um terminado em :free),
+  com limite de perguntas por dia. Os modelos pagos cobram por uso na sua conta. Ele só lê seus dados financeiros se você ligar essa opção, e aí eles são
+  enviados ao provedor do modelo de IA.
+
+
+6. ATUALIZAÇÕES
+---------------
+São automáticas: ao abrir pelo "start", o app confere se há versão nova, baixa e instala sozinho
+(pode levar alguns minutos nessa vez). Seus dados na pasta "data" nunca são tocados, e antes de mudar
+o banco de dados o app faz uma cópia em data/backups. Nenhum dado seu é enviado nessa consulta.
+Sem internet, ele só abre na versão atual.
+Para desligar: Configurações > Segurança e sistema > Atualizações automáticas.
+
+
+PROBLEMAS COMUNS
+----------------
+- "Node.js não foi encontrado": instale o Node.js e abra o "start" de novo.
+- O navegador não abriu: acesse http://localhost:3737 manualmente.
+- Esqueceu a senha do app: com o app fechado, abra data/finance.db num editor de SQLite
+  (ex.: DB Browser for SQLite) e apague a linha "password_hash" da tabela "app_settings".

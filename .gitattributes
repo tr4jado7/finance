@@ -1,0 +1,8 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+# Iniciadores: o do Mac/Linux só roda com LF; o do Windows com CRLF.
+*.command text eol=lf
+*.bat text eol=crlf
+# Fora do pacote para outras pessoas (npm run bundle)
+.gitattributes export-ignore
+scripts/bundle.mjs export-ignore
